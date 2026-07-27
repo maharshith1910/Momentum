@@ -3,7 +3,7 @@ import {
     CardContent,
     CardHeader,
     CardTitle,
-} from "@/components/ui/card";
+} from "@/components/ui/Card";
 
 const data = [
     { day: "Mon", value: 70 },
@@ -20,7 +20,7 @@ export default function WeeklyProgressCard() {
     const max = 100;
 
     return (
-        <Card className="bg-slate-800 border-slate-700 col-span-2">
+        <Card className="bg-slate-800 border-slate-700 col-span-2 min-h-[260px]">
 
             <CardHeader>
 

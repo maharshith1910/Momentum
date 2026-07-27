@@ -3,7 +3,7 @@ import {
     CardContent,
     CardHeader,
     CardTitle,
-} from "@/components/ui/card";
+} from "../../ui/Card";
 
 import { Clock3 } from "lucide-react";
 
@@ -24,7 +24,7 @@ const reminders = [
 
 export default function ReminderCard() {
     return (
-        <Card className="bg-slate-800 border-slate-700">
+        <Card className="bg-slate-800 border-slate-700 min-h-[300px]">
 
             <CardHeader>
 

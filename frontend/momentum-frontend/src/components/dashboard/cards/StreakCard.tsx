@@ -3,7 +3,7 @@ import {
     CardContent,
     CardHeader,
     CardTitle,
-} from "@/components/ui/card.tsx";
+} from "../../ui/Card.tsx";
 
 import { Flame } from "lucide-react";
 
@@ -13,7 +13,7 @@ export default function StreakCard() {
     const bestStreak = 28;
 
     return (
-        <Card className="bg-slate-800 border-slate-700">
+        <Card className="bg-slate-800 border-slate-700 h-40">
 
             <CardHeader className="flex flex-row items-center justify-between">
 

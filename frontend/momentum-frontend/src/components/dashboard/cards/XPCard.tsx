@@ -17,7 +17,7 @@ export default function XPCard() {
     const percent = (xp / nextLevel) * 100;
 
     return (
-        <Card className="bg-slate-800 border-slate-700">
+        <Card className="bg-slate-800 border-slate-700 h-40">
 
             <CardHeader className="flex flex-row items-center justify-between">
 

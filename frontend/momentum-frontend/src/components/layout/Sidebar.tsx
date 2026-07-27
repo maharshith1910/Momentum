@@ -11,7 +11,7 @@ import {
 
 import { NavLink } from "react-router-dom";
 
-import logo from "../../assets/logos/momentum-logo.svg";
+import logo from "../../assets/logos/momentum-logo.png";
 
 import {
     Avatar,

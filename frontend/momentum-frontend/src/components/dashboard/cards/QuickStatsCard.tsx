@@ -14,7 +14,7 @@ export default function QuickStatsCard() {
     ];
 
     return (
-        <Card className="bg-slate-800 border-slate-700">
+        <Card className="bg-slate-800 border-slate-700 h-fit p-6">
 
             <CardHeader>
 
