@@ -1,40 +1,15 @@
-import { useState } from "react";
-
-import DashboardHeader from "@/components/dashboard/DashboardHeader";
 import DashboardGrid from "@/components/dashboard/DashboardGrid";
 import FloatingAddHabit from "@/components/dashboard/FloatingAddHabit";
-import type { Habit } from "@/types/habit";
-
-export type Habit = {
-    id: number;
-    name: string;
-    done: boolean;
-};
+import { useDashboard } from "@/context/DashboardContext";
 
 export default function Dashboard() {
+  const { experienceMode } = useDashboard();
+  const isClassic = experienceMode === "CLASSIC";
 
-    const [habits, setHabits] = useState<Habit[]>([
-        {
-            id: 1,
-            name: "Morning Workout",
-            done: true,
-        },
-        {
-            id: 2,
-            name: "Read 20 Minutes",
-            done: false,
-        },
-    ]);
-
-    return (
-        <>
-            <DashboardHeader />
-
-            <DashboardGrid
-                habits={habits}
-            />
-
-            <FloatingAddHabit />
-        </>
-    );
+  return (
+    <div className={`${isClassic ? "p-8 xl:p-10" : "p-6 xl:p-8"}`}>
+      <DashboardGrid />
+      <FloatingAddHabit />
+    </div>
+  );
 }

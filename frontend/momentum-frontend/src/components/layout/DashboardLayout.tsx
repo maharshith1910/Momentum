@@ -1,30 +1,54 @@
 import type { ReactNode } from "react";
-
 import Sidebar from "./Sidebar";
 import Topbar from "./Topbar";
+import { DashboardProvider } from "../../context/DashboardContext";
+import { ThemeProvider } from "../../context/ThemeContext";
+import { useDashboard } from "../../context/DashboardContext";
 
 type DashboardLayoutProps = {
-    children: ReactNode;
+  children: ReactNode;
 };
 
-export default function DashboardLayout({
-                                            children,
-                                        }: DashboardLayoutProps) {
-    return (
-        <div className="flex min-h-screen bg-slate-900">
+// Inner layout — has access to DashboardContext
+function DashboardLayoutInner({ children }: DashboardLayoutProps) {
+  const { experienceMode } = useDashboard();
+  const isClassic = experienceMode === "CLASSIC";
 
-            <Sidebar />
+  return (
+    <ThemeProvider theme={experienceMode}>
+      {/* Full viewport root — no scroll here */}
+      <div
+        className={`h-screen w-screen flex overflow-hidden text-slate-100 transition-colors duration-300 ${
+          isClassic ? "bg-[#0a0a0a]" : "bg-[#070b14]"
+        }`}
+        data-mode={experienceMode}
+      >
+        {/* Sidebar — fixed height, never scrolls */}
+        <Sidebar />
 
-            <div className="flex flex-col flex-1 min-w-0">
+        {/* Right panel — topbar + scrollable content */}
+        <div className="flex flex-col flex-1 min-w-0 h-full overflow-hidden">
+          {/* Topbar — sticky, never scrolls */}
+          <Topbar />
 
-                <Topbar />
-
-                <main className="flex-1 overflow-y-auto p-8">
-                    {children}
-                </main>
-
-            </div>
-
+          {/* Scrollable content area only */}
+          <main
+            className={`flex-1 overflow-y-auto overflow-x-hidden transition-colors duration-300 ${
+              isClassic ? "bg-[#0a0a0a]" : "bg-[#070b14]"
+            }`}
+          >
+            {children}
+          </main>
         </div>
-    );
+      </div>
+    </ThemeProvider>
+  );
+}
+
+export default function DashboardLayout({ children }: DashboardLayoutProps) {
+  return (
+    <DashboardProvider>
+      <DashboardLayoutInner>{children}</DashboardLayoutInner>
+    </DashboardProvider>
+  );
 }
