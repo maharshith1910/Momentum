@@ -59,7 +59,7 @@ public class AnalyticsServiceImpl implements AnalyticsService {
                     .filter(Habit::isCompleted)
                     .count();
 
-            successRate = (completedToday * 100.0) / habits.size();
+            successRate = Math.round((completedToday * 100.0) / habits.size());
         }
 
         return new AnalyticsResponse(

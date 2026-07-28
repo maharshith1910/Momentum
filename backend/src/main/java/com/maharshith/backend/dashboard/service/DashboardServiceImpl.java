@@ -42,7 +42,7 @@ public class DashboardServiceImpl implements DashboardService {
 
         if (totalHabits > 0) {
             completionPercentage =
-                    (completedHabits * 100.0) / totalHabits;
+                    Math.round((completedHabits * 100.0) / totalHabits);
         }
 
         return new DashboardResponse(
