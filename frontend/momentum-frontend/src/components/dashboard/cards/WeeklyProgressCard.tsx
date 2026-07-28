@@ -54,9 +54,12 @@ export default function WeeklyProgressCard() {
 
       <CardContent className="px-6 pb-6 pt-2">
         <div className="flex items-end justify-between gap-2 h-40 pt-4">
-          {weeklyData.map((item) => {
+          {weeklyData.map((item, idx) => {
+            const isToday =
+              idx === weeklyData.length - 1 ||
+              item.label.toLowerCase() === todayLabel.toLowerCase() ||
+              item.label.toLowerCase().startsWith(todayLabel.toLowerCase());
             const heightPx = Math.max(10, (item.value / max) * 128);
-            const isToday = item.label === todayLabel;
             const isPerfect = item.value === 100;
 
             return (

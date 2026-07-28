@@ -107,8 +107,14 @@ export const DashboardProvider: React.FC<{ children: ReactNode }> = ({ children 
         analyticsService.getWeekly(today).catch(() => null),
       ]);
       setHabits(habitsData);
-      setDashboardStats(statsData);
-      setAnalyticsSummary(summaryData);
+      setDashboardStats({
+        ...statsData,
+        completionPercentage: Math.round(Number(statsData.completionPercentage) || 0),
+      });
+      setAnalyticsSummary({
+        ...summaryData,
+        successRate: Math.round(Number(summaryData.successRate) || 0),
+      });
       setUserLevel(levelData);
       if (weeklyRes && weeklyRes.dataPoints && weeklyRes.dataPoints.length > 0) {
         setWeeklyData(weeklyRes.dataPoints);
@@ -131,11 +137,14 @@ export const DashboardProvider: React.FC<{ children: ReactNode }> = ({ children 
     const prevStats = dashboardStats;
     const prevWeekly = weeklyData;
     const prevSummary = analyticsSummary;
+    const prevLevel = userLevel;
 
     // 2. Compute next state
+    const targetHabit = habits.find((h) => h.id === id);
+    const completed = targetHabit ? !targetHabit.completed : true;
+
     const updatedHabits = habits.map((h) => {
       if (h.id === id) {
-        const completed = !h.completed;
         const streak = completed ? h.streak + 1 : Math.max(0, h.streak - 1);
         return { ...h, completed, streak };
       }
@@ -144,14 +153,66 @@ export const DashboardProvider: React.FC<{ children: ReactNode }> = ({ children 
 
     const totalHabits = updatedHabits.length || 1;
     const completedCount = updatedHabits.filter((h) => h.completed).length;
+    const prevCompletedCount = prevHabits.filter((h) => h.completed).length;
     const completionPercentage = Math.round((completedCount / totalHabits) * 100);
     const todayLabel = getTodayLabel();
 
+    // Streak reactivity: increment currentStreak by 1 when all habits are finished
+    const prevAllCompleted = prevHabits.length > 0 && prevCompletedCount === prevHabits.length;
+    const nowAllCompleted = updatedHabits.length > 0 && completedCount === updatedHabits.length;
+    let streakDelta = 0;
+    if (nowAllCompleted && !prevAllCompleted) {
+      streakDelta = 1;
+    } else if (!nowAllCompleted && prevAllCompleted) {
+      streakDelta = -1;
+    }
+    const newCurrentStreak = Math.max(0, prevStats.currentStreak + streakDelta);
+    const newLongestStreak = Math.max(prevStats.longestStreak, newCurrentStreak);
+
+    // XP & Level reactivity: +50 XP per task, +100 bonus when all tasks finished
+    const xpDelta = completed ? 50 : -50;
+    const bonusXp = nowAllCompleted && !prevAllCompleted ? 100 : (!nowAllCompleted && prevAllCompleted ? -100 : 0);
+    const newXp = Math.max(0, prevLevel.xp + xpDelta + bonusXp);
+    let nextLevelNum = prevLevel.level;
+    let nextLevelXpNum = prevLevel.nextLevelXp;
+    while (newXp >= nextLevelXpNum) {
+      nextLevelNum += 1;
+      nextLevelXpNum += 500 + nextLevelNum * 100;
+    }
+    const newProgress = Math.min(100, Math.max(0, Math.round((newXp / nextLevelXpNum) * 100)));
+    const updatedUserLevel = {
+      xp: newXp,
+      level: nextLevelNum,
+      nextLevelXp: nextLevelXpNum,
+      progress: newProgress,
+    };
+
     // 3. Apply optimistic updates synchronously — UI updates instantly
     setHabits(updatedHabits);
-    setDashboardStats((prev) => ({ ...prev, completedHabits: completedCount, completionPercentage }));
-    setWeeklyData((prev) => prev.map((d) => d.label === todayLabel ? { ...d, value: completionPercentage } : d));
-    setAnalyticsSummary((prev) => ({ ...prev, successRate: completionPercentage }));
+    setDashboardStats((prev) => ({
+      ...prev,
+      completedHabits: completedCount,
+      completionPercentage,
+      currentStreak: newCurrentStreak,
+      longestStreak: newLongestStreak,
+    }));
+    setWeeklyData((prev) =>
+      prev.map((d, index) => {
+        const isToday =
+          index === prev.length - 1 ||
+          d.label.toLowerCase() === todayLabel.toLowerCase() ||
+          d.label.toLowerCase().startsWith(todayLabel.toLowerCase());
+        return isToday ? { ...d, value: completionPercentage } : d;
+      })
+    );
+    setAnalyticsSummary((prev) => ({
+      ...prev,
+      successRate: completionPercentage,
+      currentStreak: newCurrentStreak,
+      longestStreak: newLongestStreak,
+      totalCompletions: Math.max(0, prev.totalCompletions + (completed ? 1 : -1)),
+    }));
+    setUserLevel(updatedUserLevel);
 
     // 4. Persist to backend / localStorage — no UI refresh on success
     try {
@@ -164,6 +225,7 @@ export const DashboardProvider: React.FC<{ children: ReactNode }> = ({ children 
       setDashboardStats(prevStats);
       setWeeklyData(prevWeekly);
       setAnalyticsSummary(prevSummary);
+      setUserLevel(prevLevel);
     }
   };
 

@@ -46,7 +46,12 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       setToken(newToken);
       setUser(newUser);
     } catch (err: any) {
-      setError(err?.response?.data?.message || 'Login failed. Please verify your credentials.');
+      const msg =
+        err?.response?.data?.message ||
+        err?.response?.data?.error ||
+        (typeof err?.response?.data === 'string' ? err.response.data : null) ||
+        (!err?.response ? 'Cannot connect to backend server (CORS or server offline). Please restart Spring Boot.' : 'Login failed. Please verify your credentials.');
+      setError(msg);
       throw err;
     } finally {
       setIsLoading(false);
@@ -62,7 +67,12 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       setToken(newToken);
       setUser(newUser);
     } catch (err: any) {
-      setError(err?.response?.data?.message || 'Registration failed. Please try again.');
+      const msg =
+        err?.response?.data?.message ||
+        err?.response?.data?.error ||
+        (typeof err?.response?.data === 'string' ? err.response.data : null) ||
+        (!err?.response ? 'Cannot connect to backend server (CORS or server offline). Please restart Spring Boot.' : 'Registration failed. Please try again.');
+      setError(msg);
       throw err;
     } finally {
       setIsLoading(false);

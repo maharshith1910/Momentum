@@ -20,9 +20,15 @@ export default function MiniHeatmapCard() {
       const date = new Date(today);
       date.setDate(today.getDate() - i);
       
-      // Recent streak days are level 3 (perfect)
+      // Today's square (i === 0) reacts instantly to today's completion percentage
       let level = 0;
-      if (i < streak) {
+      if (i === 0) {
+        const pct = dashboardStats.completionPercentage || 0;
+        if (pct === 100) level = 3;
+        else if (pct >= 50) level = 2;
+        else if (pct > 0) level = 1;
+        else level = 0;
+      } else if (i < streak) {
         level = 3;
       } else {
         // Pseudo-deterministic level from 0 to 3 based on date and success rate
@@ -40,7 +46,7 @@ export default function MiniHeatmapCard() {
       });
     }
     return result;
-  }, [analyticsSummary.successRate, dashboardStats.currentStreak]);
+  }, [analyticsSummary.successRate, dashboardStats.currentStreak, dashboardStats.completionPercentage]);
 
   const activeDays = days.filter((d) => d.level > 0).length;
   const consistencyPct = Math.round((activeDays / 28) * 100);

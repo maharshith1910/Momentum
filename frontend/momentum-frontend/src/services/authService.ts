@@ -22,62 +22,27 @@ export interface UserResponse {
   createdAt?: string;
 }
 
-const DEMO_USER: UserResponse = {
-  id: 1,
-  username: 'Aryan',
-  email: 'aryan@momentum.app',
-  createdAt: '2026-01-01T00:00:00Z',
-};
-
-const DEMO_TOKEN = 'demo-jwt-token-momentum-2026';
-
 export const authService = {
   async login(request: LoginRequest): Promise<{ token: string; user: UserResponse }> {
-    try {
-      const res = await api.post<LoginResponse>('/auth/login', request);
-      const token = res.data.token;
-      localStorage.setItem(TOKEN_KEY, token);
-      // Derive user from email or fetch profile
-      const user: UserResponse = {
-        id: 1,
-        username: request.email.split('@')[0] || 'Aryan',
-        email: request.email,
-        createdAt: new Date().toISOString(),
-      };
-      localStorage.setItem(USER_KEY, JSON.stringify(user));
-      return { token, user };
-    } catch (error) {
-      console.warn('Backend /auth/login unreachable or failed. Falling back to demo auth.', error);
-      localStorage.setItem(TOKEN_KEY, DEMO_TOKEN);
-      const user: UserResponse = {
-        id: 1,
-        username: request.email ? request.email.split('@')[0] : DEMO_USER.username,
-        email: request.email || DEMO_USER.email,
-        createdAt: new Date().toISOString(),
-      };
-      localStorage.setItem(USER_KEY, JSON.stringify(user));
-      return { token: DEMO_TOKEN, user };
-    }
+    const res = await api.post<LoginResponse>('/auth/login', request);
+    const token = res.data.token;
+    localStorage.setItem(TOKEN_KEY, token);
+    // Derive user from email or fetch profile
+    const user: UserResponse = {
+      id: 1,
+      username: request.email.split('@')[0] || 'User',
+      email: request.email,
+      createdAt: new Date().toISOString(),
+    };
+    localStorage.setItem(USER_KEY, JSON.stringify(user));
+    return { token, user };
   },
 
   async register(request: RegisterRequest): Promise<{ token: string; user: UserResponse }> {
-    try {
-      await api.post<UserResponse>('/users', request);
-      // Auto login after register
-      const loginRes = await this.login({ email: request.email, password: request.password });
-      return loginRes;
-    } catch (error) {
-      console.warn('Backend /users unreachable or failed. Falling back to demo register.', error);
-      const user: UserResponse = {
-        id: 1,
-        username: request.username,
-        email: request.email,
-        createdAt: new Date().toISOString(),
-      };
-      localStorage.setItem(TOKEN_KEY, DEMO_TOKEN);
-      localStorage.setItem(USER_KEY, JSON.stringify(user));
-      return { token: DEMO_TOKEN, user };
-    }
+    await api.post<UserResponse>('/users', request);
+    // Auto login after register
+    const loginRes = await this.login({ email: request.email, password: request.password });
+    return loginRes;
   },
 
   logout(): void {

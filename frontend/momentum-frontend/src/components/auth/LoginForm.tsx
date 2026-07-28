@@ -133,46 +133,11 @@ export default function LoginForm() {
         )}
       </Button>
 
-      {/* QUICK DEMO SIGN-IN */}
-      <Button
-        type="button"
-        variant="outline"
-        disabled={isLoading}
-        onClick={async () => {
-          setEmail("aryan@momentum.app");
-          setPassword("password123");
-          clearError();
-          try {
-            await login({ email: "aryan@momentum.app", password: "password123" });
-            navigate("/dashboard");
-          } catch {
-            // handled by AuthContext
-          }
-        }}
-        className="
-          h-12
-          w-full
-          rounded-2xl
-          border
-          border-white/10
-          bg-white/5
-          text-sm
-          font-medium
-          text-slate-300
-          transition-all
-          duration-300
-          hover:bg-white/10
-          hover:text-white
-        "
-      >
-        Quick Demo Sign-In (aryan@momentum.app)
-      </Button>
-
       {/* FOOTER */}
       <div className="flex items-center justify-between pt-2 text-sm">
         <button
           type="button"
-          onClick={() => alert("Demo Mode: You can log in with any credentials or reset via email!")}
+          onClick={() => alert("Please reset your password via your registered email address.")}
           className="text-slate-500 transition hover:text-white"
         >
           Forgot password?

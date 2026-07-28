@@ -119,10 +119,19 @@ export const analyticsService = {
     try {
       const res = await api.get<WeeklyAnalyticsResponse[]>('/analytics/weekly');
       return {
-        dataPoints: res.data.map((d) => ({
-          label: d.date,
-          value: Math.min(100, Math.round((d.completedHabits / 6) * 100)),
-        })),
+        dataPoints: res.data.map((d) => {
+          let label = d.date;
+          if (/^\d{4}-\d{2}-\d{2}$/.test(d.date)) {
+            const dateObj = new Date(d.date + 'T00:00:00');
+            if (!isNaN(dateObj.getTime())) {
+              label = dateObj.toLocaleDateString('en-US', { weekday: 'short' }).slice(0, 3);
+            }
+          }
+          return {
+            label,
+            value: Math.min(100, Math.round((d.completedHabits / 6) * 100)),
+          };
+        }),
       };
     } catch {
       return {

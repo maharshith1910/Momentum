@@ -32,7 +32,7 @@ export default function DashboardGrid() {
           {/* Inline progress — Apple-style thin ring simulation with numbers */}
           <div className="text-right">
             <p className="text-3xl font-black text-white">
-              {dashboardStats.completionPercentage}
+              {Math.round(Number(dashboardStats.completionPercentage) || 0)}
               <span className="text-sm font-semibold text-white/35 ml-0.5">%</span>
             </p>
             <p className="text-[10px] text-white/30 font-medium uppercase tracking-widest mt-0.5">
@@ -45,7 +45,7 @@ export default function DashboardGrid() {
         <div className="h-[2px] rounded-full bg-white/5 overflow-hidden -mt-4">
           <div
             className="h-full rounded-full bg-white/60 transition-all duration-700 ease-out"
-            style={{ width: `${dashboardStats.completionPercentage}%` }}
+            style={{ width: `${Math.round(Number(dashboardStats.completionPercentage) || 0)}%` }}
           />
         </div>
 

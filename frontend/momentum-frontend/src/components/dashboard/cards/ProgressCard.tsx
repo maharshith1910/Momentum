@@ -7,7 +7,8 @@ export default function ProgressCard() {
   const { dashboardStats } = useDashboard();
   const { theme } = useTheme();
   const isClassic = theme === "CLASSIC";
-  const { completionPercentage, completedHabits, totalHabits } = dashboardStats;
+  const { completedHabits, totalHabits } = dashboardStats;
+  const completionPercentage = Math.round(Number(dashboardStats.completionPercentage) || 0);
 
   return (
     <Card
