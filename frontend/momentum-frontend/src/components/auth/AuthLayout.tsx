@@ -8,10 +8,10 @@ type Props = {
 };
 
 export default function AuthLayout({
-                                       title,
-                                       subtitle,
-                                       children,
-                                   }: Props) {
+    title,
+    subtitle,
+    children,
+}: Props) {
     return (
         <div className="min-h-screen bg-[#050816] text-white overflow-hidden">
 
@@ -43,7 +43,7 @@ export default function AuthLayout({
                             Become unstoppable.
                         </p>
 
-                        <div className="mt-20 w-full max-w-[520px] rounded-3xl bg-slate-900/70 p-8 shadow-xl backdrop-blur-sm">
+                        <div className="mt-16 w-full max-w-[480px] rounded-xl border border-slate-700/80 bg-slate-900/60 p-6 shadow-md backdrop-blur-sm">
                             <p className="text-sm italic leading-relaxed text-slate-300">
                                 "Small habits.
                                 <br />
@@ -58,9 +58,9 @@ export default function AuthLayout({
                 {/* RIGHT — scrollable, holds the form */}
                 <div className="flex items-start justify-center px-6 py-10 overflow-y-auto lg:items-center">
 
-                    <div className="w-full max-w-[470px] rounded-[28px] bg-[#0F172A]/90 p-10 shadow-2xl backdrop-blur-xl my-auto">
+                    <div className="w-full max-w-[420px] rounded-3xl border border-slate-800/70 bg-[#0F172A]/95 p-8 sm:p-10 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl my-auto">
 
-                        <h2 className="text-3xl font-bold leading-tight">
+                        <h2 className="text-3xl font-bold leading-tight text-white">
                             {title}
                         </h2>
 
@@ -80,4 +80,4 @@ export default function AuthLayout({
 
         </div>
     );
-}
+}

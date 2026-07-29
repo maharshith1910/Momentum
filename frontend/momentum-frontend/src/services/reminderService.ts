@@ -63,11 +63,30 @@ function saveLocalReminders(reminders: ReminderResponse[]): void {
   localStorage.setItem(LOCAL_REMINDERS_KEY, JSON.stringify(reminders));
 }
 
+function to24Hour(timeStr: string): string {
+  if (!timeStr) return '08:00';
+  const trimmed = timeStr.trim();
+  if (/^\d{2}:\d{2}(:\d{2})?$/.test(trimmed)) {
+    return trimmed.slice(0, 5);
+  }
+  const match = trimmed.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i);
+  if (!match) return '08:00';
+  let hours = parseInt(match[1], 10);
+  const minutes = match[2];
+  const ampm = match[3]?.toUpperCase();
+  if (ampm === 'PM' && hours < 12) hours += 12;
+  if (ampm === 'AM' && hours === 12) hours = 0;
+  return `${hours.toString().padStart(2, '0')}:${minutes}`;
+}
+
 export const reminderService = {
   async getReminders(): Promise<ReminderResponse[]> {
     try {
       const res = await api.get<ReminderResponse[]>('/reminders');
-      return res.data;
+      const local = getLocalReminders();
+      const remoteIds = new Set(res.data.map((r) => r.id));
+      const customLocal = local.filter((r) => r.id > 100000 && !remoteIds.has(r.id));
+      return [...res.data, ...customLocal];
     } catch {
       return getLocalReminders();
     }
@@ -83,21 +102,54 @@ export const reminderService = {
     enabled?: boolean;
     channel?: 'PUSH' | 'EMAIL' | 'SMS';
   }): Promise<ReminderResponse> {
-    const timeStr = data.time || data.reminderTime || '08:00 AM';
+    const rawTime = data.time || data.reminderTime || '08:00 AM';
+    const formattedTime = to24Hour(rawTime);
+
+    let targetHabitId = data.habitId;
+    if (!targetHabitId) {
+      try {
+        const [habitsRes, remRes] = await Promise.all([
+          api.get('/habits'),
+          api.get('/reminders'),
+        ]);
+        const usedHabitIds = new Set(
+          (remRes.data || []).map((r: any) => r.habitId || r.habit?.id)
+        );
+        const availableHabit = (habitsRes.data || []).find(
+          (h: any) => !usedHabitIds.has(h.id)
+        );
+        if (availableHabit) {
+          targetHabitId = availableHabit.id;
+        }
+      } catch {
+        // fallback
+      }
+    }
+
     try {
-      const res = await api.post<ReminderResponse>('/reminders', {
-        habitId: data.habitId || 1,
-        reminderTime: timeStr,
-      });
-      return res.data;
+      if (targetHabitId) {
+        const res = await api.post<ReminderResponse>('/reminders', {
+          habitId: targetHabitId,
+          reminderTime: formattedTime,
+        });
+        return {
+          ...res.data,
+          title: data.title || res.data.habitName || 'New Habit Cue',
+          time: rawTime,
+          days: data.days || ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
+          channel: data.channel || 'PUSH',
+        };
+      }
+      throw new Error('No available habit for reminder');
     } catch {
       const reminders = getLocalReminders();
       const newRem: ReminderResponse = {
         id: Date.now(),
-        habitId: data.habitId || 1,
+        habitId: targetHabitId || 1,
         habitName: data.habitName || data.title || 'Habit Reminder',
         title: data.title || data.habitName || 'New Habit Cue',
-        reminderTime: timeStr,
+        reminderTime: formattedTime,
+        time: rawTime,
         enabled: data.enabled ?? true,
         days: data.days || ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
         channel: data.channel || 'PUSH',

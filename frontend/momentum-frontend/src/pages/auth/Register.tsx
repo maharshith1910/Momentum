@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import AuthLayout from '../../components/auth/AuthLayout';
 import { useAuth } from '../../context/AuthContext';
-import { User, Mail, Lock, ArrowRight, Loader2, AlertCircle, Eye, EyeOff, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Loader2, AlertCircle, Eye, EyeOff, CheckCircle2 } from 'lucide-react';
 
 // Password strength helpers
 function getPasswordStrength(password: string): {
@@ -71,221 +71,189 @@ const Register: React.FC = () => {
 
   return (
     <AuthLayout
-      title="Become unstoppable."
+      title="Become unstoppable"
       subtitle="Small actions repeated every day create extraordinary lives."
     >
       <div className="w-full">
-        {/* Error banner */}
         {displayError && (
-          <div className="mb-5 flex items-start gap-3 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-red-400 backdrop-blur-md">
-            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+          <div className="mb-6 flex items-start gap-3 rounded-lg border border-red-500/40 bg-red-500/10 p-4 text-red-400">
+            <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" />
             <p className="text-sm leading-snug">{displayError}</p>
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-0" noValidate>
-          {/* ── Section 1: Account Identity ── */}
-          <div className="mb-5">
-            <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-500 mb-3">
-              Your Identity
-            </p>
-            <div className="space-y-3">
-              {/* Username */}
-              <div>
-                <label
-                  htmlFor="reg-username"
-                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400"
-                >
-                  Username
-                </label>
-                <div className="relative">
-                  <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500">
-                    <User className="h-4 w-4" />
-                  </div>
-                  <input
-                    id="reg-username"
-                    type="text"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    placeholder="e.g. aryan_builds"
-                    required
-                    autoComplete="username"
-                    className="w-full rounded-xl border border-slate-700/80 bg-slate-900/60 py-3 pl-10 pr-4 text-sm text-slate-100 placeholder-slate-600 transition focus:border-indigo-500 focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-                  />
-                  {username.trim().length >= 3 && (
-                    <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3.5">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                    </div>
-                  )}
+        <form onSubmit={handleSubmit} className="flex flex-col gap-6" noValidate>
+          {/* Username */}
+          <div className="flex flex-col gap-2">
+            <label
+              htmlFor="reg-username"
+              className="text-xs font-semibold text-slate-300"
+            >
+              Username
+            </label>
+            <div className="relative">
+              <input
+                id="reg-username"
+                type="text"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="e.g. aryan_builds"
+                required
+                autoComplete="username"
+                className="flex h-12 w-full rounded-lg border border-slate-700 bg-slate-900/60 px-4 py-3 text-sm text-slate-100 transition-colors placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+              />
+              {username.trim().length >= 3 && (
+                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-400" />
                 </div>
-              </div>
-
-              {/* Email */}
-              <div>
-                <label
-                  htmlFor="reg-email"
-                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400"
-                >
-                  Email Address
-                </label>
-                <div className="relative">
-                  <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500">
-                    <Mail className="h-4 w-4" />
-                  </div>
-                  <input
-                    id="reg-email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@example.com"
-                    required
-                    autoComplete="email"
-                    className="w-full rounded-xl border border-slate-700/80 bg-slate-900/60 py-3 pl-10 pr-4 text-sm text-slate-100 placeholder-slate-600 transition focus:border-indigo-500 focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-                  />
-                  {email.includes('@') && email.includes('.') && (
-                    <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3.5">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                    </div>
-                  )}
-                </div>
-              </div>
+              )}
             </div>
           </div>
 
-          {/* ── Section 2: Security ── */}
-          <div className="mb-6">
-            <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-500 mb-3">
-              Security
-            </p>
-            <div className="space-y-3">
-              {/* Password */}
-              <div>
-                <label
-                  htmlFor="reg-password"
-                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400"
-                >
-                  Password
-                </label>
-                <div className="relative">
-                  <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500">
-                    <Lock className="h-4 w-4" />
-                  </div>
-                  <input
-                    id="reg-password"
-                    type={showPassword ? 'text' : 'password'}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Min. 8 characters"
-                    required
-                    autoComplete="new-password"
-                    className="w-full rounded-xl border border-slate-700/80 bg-slate-900/60 py-3 pl-10 pr-11 text-sm text-slate-100 placeholder-slate-600 transition focus:border-indigo-500 focus:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-500 hover:text-slate-300 transition-colors"
-                    aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  >
-                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                  </button>
+          {/* Email Address */}
+          <div className="flex flex-col gap-2">
+            <label
+              htmlFor="reg-email"
+              className="text-xs font-semibold text-slate-300"
+            >
+              Email Address
+            </label>
+            <div className="relative">
+              <input
+                id="reg-email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+                required
+                autoComplete="email"
+                className="flex h-12 w-full rounded-lg border border-slate-700 bg-slate-900/60 px-4 py-3 text-sm text-slate-100 transition-colors placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+              />
+              {email.includes('@') && email.includes('.') && (
+                <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-400" />
                 </div>
+              )}
+            </div>
+          </div>
 
-                {/* Password strength bar */}
-                {password && (
-                  <div className="mt-2 space-y-1.5">
-                    <div className="flex gap-1">
-                      {[1, 2, 3, 4].map((step) => (
-                        <div
-                          key={step}
-                          className={`h-1 flex-1 rounded-full transition-all duration-300 ${
-                            strength.score >= step
-                              ? strength.score === 1
-                                ? 'bg-red-500'
-                                : strength.score === 2
-                                ? 'bg-amber-400'
-                                : strength.score === 3
-                                ? 'bg-blue-400'
-                                : 'bg-emerald-400'
-                              : 'bg-white/10'
-                          }`}
-                        />
-                      ))}
-                    </div>
-                    {strength.label && (
-                      <p className={`text-[11px] font-semibold ${strength.color}`}>
-                        {strength.label} password
-                      </p>
-                    )}
-                  </div>
-                )}
-              </div>
+          {/* Password */}
+          <div className="flex flex-col gap-2">
+            <label
+              htmlFor="reg-password"
+              className="text-xs font-semibold text-slate-300"
+            >
+              Password
+            </label>
+            <div className="relative">
+              <input
+                id="reg-password"
+                type={showPassword ? 'text' : 'password'}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Min. 8 characters"
+                required
+                autoComplete="new-password"
+                className="flex h-12 w-full rounded-lg border border-slate-700 bg-slate-900/60 px-4 py-3 pr-12 text-sm text-slate-100 transition-colors placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-md text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition-colors cursor-pointer"
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                tabIndex={-1}
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
 
-              {/* Confirm Password */}
-              <div>
-                <label
-                  htmlFor="reg-confirm-password"
-                  className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-400"
-                >
-                  Confirm Password
-                </label>
-                <div className="relative">
-                  <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500">
-                    <Lock className="h-4 w-4" />
-                  </div>
-                  <input
-                    id="reg-confirm-password"
-                    type={showConfirmPassword ? 'text' : 'password'}
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    placeholder="Repeat your password"
-                    required
-                    autoComplete="new-password"
-                    className={`w-full rounded-xl border bg-slate-900/60 py-3 pl-10 pr-11 text-sm text-slate-100 placeholder-slate-600 transition focus:outline-none focus:ring-2 ${
-                      confirmPassword && password !== confirmPassword
-                        ? 'border-red-500/50 focus:border-red-500 focus:ring-red-500/20'
-                        : confirmPassword && password === confirmPassword
-                        ? 'border-emerald-500/50 focus:border-emerald-500 focus:ring-emerald-500/20'
-                        : 'border-slate-700/80 focus:border-indigo-500 focus:ring-indigo-500/20'
-                    }`}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-500 hover:text-slate-300 transition-colors"
-                    aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
-                  >
-                    {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                  </button>
-                  {confirmPassword && password === confirmPassword && (
-                    <div className="pointer-events-none absolute inset-y-0 right-9 flex items-center">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                    </div>
-                  )}
+            {/* Password strength bar */}
+            {password && (
+              <div className="mt-1.5 space-y-1.5">
+                <div className="flex gap-1.5">
+                  {[1, 2, 3, 4].map((step) => (
+                    <div
+                      key={step}
+                      className={`h-1 flex-1 rounded-sm transition-all duration-300 ${
+                        strength.score >= step
+                          ? strength.score === 1
+                            ? 'bg-red-500'
+                            : strength.score === 2
+                            ? 'bg-amber-400'
+                            : strength.score === 3
+                            ? 'bg-blue-400'
+                            : 'bg-emerald-400'
+                          : 'bg-slate-800'
+                      }`}
+                    />
+                  ))}
                 </div>
-                {confirmPassword && password !== confirmPassword && (
-                  <p className="mt-1.5 text-[11px] font-semibold text-red-400">
-                    Passwords don't match
+                {strength.label && (
+                  <p className={`text-xs font-medium ${strength.color}`}>
+                    {strength.label} password
                   </p>
                 )}
               </div>
-            </div>
+            )}
           </div>
 
-          {/* ── Submit ── */}
+          {/* Confirm Password */}
+          <div className="flex flex-col gap-2">
+            <label
+              htmlFor="reg-confirm-password"
+              className="text-xs font-semibold text-slate-300"
+            >
+              Confirm Password
+            </label>
+            <div className="relative">
+              <input
+                id="reg-confirm-password"
+                type={showConfirmPassword ? 'text' : 'password'}
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="Repeat your password"
+                required
+                autoComplete="new-password"
+                className={`flex h-12 w-full rounded-lg border bg-slate-900/60 px-4 py-3 pr-12 text-sm text-slate-100 transition-colors placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-1 disabled:cursor-not-allowed disabled:opacity-50 ${
+                  confirmPassword && password !== confirmPassword
+                    ? 'border-red-500/60 focus-visible:ring-red-500'
+                    : confirmPassword && password === confirmPassword
+                    ? 'border-emerald-500/60 focus-visible:ring-emerald-500'
+                    : 'border-slate-700 focus-visible:ring-indigo-500'
+                }`}
+              />
+              <button
+                type="button"
+                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-md text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition-colors cursor-pointer"
+                aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
+                tabIndex={-1}
+              >
+                {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
+            {confirmPassword && password !== confirmPassword && (
+              <p className="text-xs font-medium text-red-400">
+                Passwords do not match
+              </p>
+            )}
+          </div>
+
+          {/* Submit */}
           <button
             type="submit"
             disabled={isLoading}
-            className="group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition-all hover:from-indigo-500 hover:to-violet-500 hover:shadow-indigo-500/30 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 disabled:opacity-60 disabled:cursor-not-allowed"
+            className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg transition-all hover:bg-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/50 disabled:pointer-events-none disabled:opacity-50 cursor-pointer"
           >
             {isLoading ? (
               <>
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <Loader2 className="h-5 w-5 animate-spin" />
                 <span>Creating account...</span>
               </>
             ) : (
               <>
                 <span>Create Account</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                <ArrowRight className="h-4 w-4" />
               </>
             )}
           </button>
@@ -297,7 +265,7 @@ const Register: React.FC = () => {
             Already have an account?{' '}
             <Link
               to="/login"
-              className="font-semibold text-indigo-400 transition hover:text-indigo-300"
+              className="font-semibold text-indigo-400 hover:text-indigo-300 transition-colors"
             >
               Sign In
             </Link>

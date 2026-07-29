@@ -1,5 +1,5 @@
-import * as React from "react"
-import { cn } from "@/lib/utils"
+import * as React from "react";
+import { cn } from "@/lib/utils";
 
 const Card = React.forwardRef<
   HTMLDivElement,
@@ -9,13 +9,31 @@ const Card = React.forwardRef<
     ref={ref}
     data-slot="card"
     className={cn(
-      "rounded-2xl border bg-card text-card-foreground shadow-sm transition-all duration-300 relative isolate overflow-hidden",
+      `
+            relative
+            overflow-hidden
+            rounded-3xl
+            p-3 sm:p-4
+
+            border border-slate-800/70
+
+            bg-slate-900/80
+            backdrop-blur-xl
+
+            shadow-[0_12px_40px_rgba(0,0,0,0.45)]
+
+            transition-all
+            duration-300
+
+            hover:border-indigo-500/40
+            hover:shadow-[0_20px_60px_rgba(79,70,229,0.18)]
+            `,
       className
     )}
     {...props}
   />
-))
-Card.displayName = "Card"
+));
+Card.displayName = "Card";
 
 const CardHeader = React.forwardRef<
   HTMLDivElement,
@@ -24,11 +42,23 @@ const CardHeader = React.forwardRef<
   <div
     ref={ref}
     data-slot="card-header"
-    className={cn("flex flex-col space-y-1.5 p-6", className)}
+    className={cn(
+      `
+            flex
+            flex-col
+
+            gap-2
+
+            px-8
+            pt-8
+            pb-5
+            `,
+      className
+    )}
     {...props}
   />
-))
-CardHeader.displayName = "CardHeader"
+));
+CardHeader.displayName = "CardHeader";
 
 const CardTitle = React.forwardRef<
   HTMLParagraphElement,
@@ -38,13 +68,18 @@ const CardTitle = React.forwardRef<
     ref={ref}
     data-slot="card-title"
     className={cn(
-      "text-base font-semibold leading-normal tracking-tight",
+      `
+            text-2xl
+            font-bold
+            tracking-tight
+            leading-tight
+            `,
       className
     )}
     {...props}
   />
-))
-CardTitle.displayName = "CardTitle"
+));
+CardTitle.displayName = "CardTitle";
 
 const CardDescription = React.forwardRef<
   HTMLParagraphElement,
@@ -53,11 +88,18 @@ const CardDescription = React.forwardRef<
   <p
     ref={ref}
     data-slot="card-description"
-    className={cn("text-sm text-muted-foreground", className)}
+    className={cn(
+      `
+            text-sm
+            leading-7
+            text-slate-400
+            `,
+      className
+    )}
     {...props}
   />
-))
-CardDescription.displayName = "CardDescription"
+));
+CardDescription.displayName = "CardDescription";
 
 const CardContent = React.forwardRef<
   HTMLDivElement,
@@ -66,11 +108,18 @@ const CardContent = React.forwardRef<
   <div
     ref={ref}
     data-slot="card-content"
-    className={cn("p-6 pt-0", className)}
+    className={cn(
+      `
+            px-8
+            pb-8
+            pt-2
+            `,
+      className
+    )}
     {...props}
   />
-))
-CardContent.displayName = "CardContent"
+));
+CardContent.displayName = "CardContent";
 
 const CardFooter = React.forwardRef<
   HTMLDivElement,
@@ -79,10 +128,28 @@ const CardFooter = React.forwardRef<
   <div
     ref={ref}
     data-slot="card-footer"
-    className={cn("flex items-center p-6 pt-0", className)}
+    className={cn(
+      `
+            flex
+            items-center
+            justify-between
+
+            px-8
+            pb-8
+            pt-4
+            `,
+      className
+    )}
     {...props}
   />
-))
-CardFooter.displayName = "CardFooter"
+));
+CardFooter.displayName = "CardFooter";
 
-export { Card, CardHeader, CardFooter, CardTitle, CardDescription, CardContent }
+export {
+  Card,
+  CardHeader,
+  CardFooter,
+  CardTitle,
+  CardDescription,
+  CardContent,
+};

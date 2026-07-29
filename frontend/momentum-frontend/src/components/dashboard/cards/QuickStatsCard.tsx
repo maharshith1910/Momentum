@@ -37,10 +37,10 @@ export default function QuickStatsCard() {
 
   return (
     <Card
-      className={`rounded-2xl border flex flex-col justify-between transition-all duration-300 ${
+      className={`rounded-xl border flex flex-col justify-between transition-all duration-300 ${
         isClassic
-          ? "bg-[#111111] border-white/[0.06] hover:border-white/[0.12]"
-          : "bg-[#0d1525] border-white/[0.05] hover:border-white/[0.1]"
+          ? "bg-[#111111] border-white/15 hover:border-white/25"
+          : "bg-[#0d1525] border-white/15 hover:border-white/25"
       }`}
     >
       <CardHeader className="p-6 pb-4">

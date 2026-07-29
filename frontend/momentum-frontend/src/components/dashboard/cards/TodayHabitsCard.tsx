@@ -47,10 +47,10 @@ export default function TodayHabitsCard() {
 
   return (
     <Card
-      className={`rounded-2xl border flex flex-col justify-between transition-all duration-300 ${
+      className={`rounded-xl border flex flex-col justify-between transition-all duration-300 ${
         isClassic
-          ? "bg-[#111111] border-white/[0.06]"
-          : "bg-[#0d1525] border-white/[0.05]"
+          ? "bg-[#111111] border-white/15"
+          : "bg-[#0d1525] border-white/15"
       }`}
     >
       {/* Header */}

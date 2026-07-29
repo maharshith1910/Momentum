@@ -2,8 +2,6 @@ import { useState } from "react";
 import { Eye, EyeOff, Loader2, AlertCircle } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 
 export default function LoginForm() {
   const [email, setEmail] = useState("");
@@ -25,120 +23,88 @@ export default function LoginForm() {
   };
 
   return (
-    <form onSubmit={handleLogin} className="space-y-6">
+    <form onSubmit={handleLogin} className="flex flex-col gap-6" noValidate>
+      {/* Error banner */}
       {error && (
-        <div className="flex items-start gap-3 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-red-400">
+        <div className="flex items-start gap-3 rounded-lg border border-red-500/40 bg-red-500/10 p-4 text-red-400">
           <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" />
-          <p className="text-sm">{error}</p>
+          <p className="text-sm leading-snug">{error}</p>
         </div>
       )}
 
-      {/* EMAIL */}
-      <div className="space-y-2">
-        <label className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-          Email
+      {/* Email */}
+      <div className="flex flex-col gap-2">
+        <label
+          htmlFor="login-email"
+          className="text-xs font-semibold text-slate-300"
+        >
+          Email Address
         </label>
-        <Input
+        <input
+          id="login-email"
           type="email"
           placeholder="you@example.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
-          className="
-            h-14
-            rounded-2xl
-            border-0
-            bg-slate-800/80
-            px-5
-            text-white
-            placeholder:text-slate-500
-            shadow-none
-            focus-visible:ring-2
-            focus-visible:ring-indigo-500
-          "
+          autoComplete="email"
+          className="flex h-12 w-full rounded-lg border border-slate-700 bg-slate-900/60 px-4 py-3 text-sm text-slate-100 transition-colors placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
         />
       </div>
 
-      {/* PASSWORD */}
-      <div className="space-y-2">
-        <label className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+      {/* Password */}
+      <div className="flex flex-col gap-2">
+        <label
+          htmlFor="login-password"
+          className="text-xs font-semibold text-slate-300"
+        >
           Password
         </label>
         <div className="relative">
-          <Input
+          <input
+            id="login-password"
             type={showPassword ? "text" : "password"}
             placeholder="••••••••"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            className="
-              h-14
-              rounded-2xl
-              border-0
-              bg-slate-800/80
-              px-5
-              pr-14
-              text-white
-              placeholder:text-slate-500
-              shadow-none
-              focus-visible:ring-2
-              focus-visible:ring-indigo-500
-            "
+            autoComplete="current-password"
+            className="flex h-12 w-full rounded-lg border border-slate-700 bg-slate-900/60 px-4 py-3 pr-12 text-sm text-slate-100 transition-colors placeholder:text-slate-500 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
           />
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="
-              absolute
-              right-5
-              top-1/2
-              -translate-y-1/2
-              text-slate-500
-              hover:text-white
-              transition
-            "
+            className="absolute right-3 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-md text-slate-400 hover:bg-slate-800 hover:text-slate-200 transition-colors cursor-pointer"
+            aria-label={showPassword ? "Hide password" : "Show password"}
+            tabIndex={-1}
           >
-            {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+            {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
         </div>
       </div>
 
-      {/* BUTTON */}
-      <Button
+      {/* Submit */}
+      <button
         type="submit"
         disabled={isLoading}
-        className="
-          h-14
-          w-full
-          rounded-2xl
-          bg-gradient-to-r
-          from-indigo-600
-          to-violet-500
-          text-base
-          font-semibold
-          transition-all
-          duration-300
-          hover:scale-[1.02]
-          hover:shadow-xl
-          disabled:opacity-70
-        "
+        className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg transition-all hover:bg-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/50 disabled:pointer-events-none disabled:opacity-50 cursor-pointer"
       >
         {isLoading ? (
-          <div className="flex items-center justify-center gap-2">
+          <>
             <Loader2 className="h-5 w-5 animate-spin" />
             <span>Signing In...</span>
-          </div>
+          </>
         ) : (
           "Sign In"
         )}
-      </Button>
+      </button>
 
-      {/* FOOTER */}
-      <div className="flex items-center justify-between pt-2 text-sm">
+      {/* Footer */}
+      <div className="mt-2 flex items-center justify-between text-sm">
         <button
           type="button"
           onClick={() => alert("Please reset your password via your registered email address.")}
-          className="text-slate-500 transition hover:text-white"
+          className="text-slate-400 hover:text-white transition-colors cursor-pointer"
         >
           Forgot password?
         </button>
@@ -146,7 +112,7 @@ export default function LoginForm() {
         <button
           type="button"
           onClick={() => navigate("/register")}
-          className="font-semibold text-indigo-400 transition hover:text-indigo-300"
+          className="font-semibold text-indigo-400 hover:text-indigo-300 transition-colors cursor-pointer"
         >
           Create account
         </button>
