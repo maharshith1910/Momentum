@@ -79,13 +79,13 @@ export default function MiniHeatmapCard() {
 
   return (
     <Card
-      className={`rounded-2xl border transition-all duration-300 group flex flex-col justify-between ${
+      className={`rounded-2xl border transition-all duration-300 group flex flex-col min-h-[168px] ${
         isClassic
           ? "bg-[#111111] border-white/[0.06] hover:border-white/[0.12]"
           : "bg-[#0d1525] border-white/[0.05] hover:border-white/[0.1]"
       }`}
     >
-      <div>
+      <div className="flex-1">
         <CardHeader className="flex flex-row items-center justify-between p-6 pb-3">
           <CardTitle className="text-[10px] font-bold uppercase tracking-[0.15em] text-white/35">
             28-Day Heatmap
@@ -129,7 +129,7 @@ export default function MiniHeatmapCard() {
       </div>
 
       {/* Card footer */}
-      <div className="px-6 pb-6 pt-2 flex items-center justify-between text-xs border-t border-white/[0.04]">
+      <div className="px-6 pb-5 pt-2 flex items-center justify-between text-xs border-t border-white/[0.04] mt-auto">
         <span className="text-white/40 font-semibold">
           {consistencyPct}% consistency
         </span>

@@ -17,12 +17,10 @@ export default function AuthLayout({
 
             <div className="grid min-h-screen lg:grid-cols-[1.2fr_0.8fr]">
 
-                {/* LEFT */}
-
-                    <div className="relative hidden lg:flex flex-col justify-center pl-36 pr-20">
+                {/* LEFT — static, decorative */}
+                <div className="relative hidden lg:flex flex-col justify-center pl-36 pr-20">
 
                     {/* background glow */}
-
                     <div className="absolute left-0 top-1/2 h-[550px] w-[550px] -translate-y-1/2 rounded-full bg-indigo-600/10 blur-[160px]" />
 
                     <div className="relative z-10 left-10">
@@ -30,7 +28,7 @@ export default function AuthLayout({
                         <img
                             src={logo}
                             alt="Momentum"
-                            className="justify-center align-center h-30 w-30 rounded-xl"
+                            className="h-16 w-16 rounded-xl mb-6"
                         />
 
                         <h1 className="text-7xl font-semibold tracking-[-0.06em] leading-none text-white">
@@ -57,21 +55,20 @@ export default function AuthLayout({
 
                 </div>
 
-                {/* RIGHT */}
+                {/* RIGHT — scrollable, holds the form */}
+                <div className="flex items-start justify-center px-6 py-10 overflow-y-auto lg:items-center">
 
-                <div className="flex items-center justify-center px-8">
+                    <div className="w-full max-w-[470px] rounded-[28px] bg-[#0F172A]/90 p-10 shadow-2xl backdrop-blur-xl my-auto">
 
-                    <div className="w-full max-w-[470px] rounded-[32px] bg-[#0F172A]/90 p-14 shadow-2xl backdrop-blur-xl">
-
-                        <h2 className="text-4xl font-bold">
+                        <h2 className="text-3xl font-bold leading-tight">
                             {title}
                         </h2>
 
-                        <p className="mt-3 text-slate-400">
+                        <p className="mt-2 text-slate-400 text-sm leading-relaxed">
                             {subtitle}
                         </p>
 
-                        <div className="mt-10">
+                        <div className="mt-8">
                             {children}
                         </div>
 
@@ -83,4 +80,4 @@ export default function AuthLayout({
 
         </div>
     );
-}
+}

@@ -47,7 +47,7 @@ public class SecurityConfig {
                         UsernamePasswordAuthenticationFilter.class
                 )
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**", "/api/users/**", "/error").permitAll()
+                        .requestMatchers("/api/auth/**", "/api/users/**", "/actuator/**", "/error").permitAll()
                         .requestMatchers(
                                 "/api/habits/**",
                                 "/api/dashboard/**",
