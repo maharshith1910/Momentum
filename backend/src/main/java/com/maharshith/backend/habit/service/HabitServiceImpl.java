@@ -1,6 +1,7 @@
 package com.maharshith.backend.habit.service;
 
 import com.maharshith.backend.entity.User;
+import com.maharshith.backend.exception.ResourceNotFoundException;
 import com.maharshith.backend.habit.dto.CompleteHabitResponse;
 import com.maharshith.backend.habit.dto.CreateHabitRequest;
 import com.maharshith.backend.habit.dto.HabitResponse;
@@ -59,7 +60,7 @@ public class HabitServiceImpl implements HabitService {
 
         Habit habit = habitRepository.findByIdAndUser(id, user)
                 .orElseThrow(() ->
-                        new RuntimeException("Habit not found"));
+                        new ResourceNotFoundException("Habit not found"));
 
         return mapToResponse(habit);
     }
@@ -71,7 +72,7 @@ public class HabitServiceImpl implements HabitService {
 
         Habit habit = habitRepository.findByIdAndUser(id, user)
                 .orElseThrow(() ->
-                        new RuntimeException("Habit not found"));
+                        new ResourceNotFoundException("Habit not found"));
 
         habit.setName(request.getName());
         habit.setDescription(request.getDescription());
@@ -87,7 +88,7 @@ public class HabitServiceImpl implements HabitService {
 
         Habit habit = habitRepository.findByIdAndUser(id, user)
                 .orElseThrow(() ->
-                        new RuntimeException("Habit not found"));
+                        new ResourceNotFoundException("Habit not found"));
 
         habitRepository.delete(habit);
     }
@@ -97,7 +98,7 @@ public class HabitServiceImpl implements HabitService {
 
         Habit habit = habitRepository.findByIdAndUser(id, user)
                 .orElseThrow(() ->
-                        new RuntimeException("Habit not found"));
+                        new ResourceNotFoundException("Habit not found"));
 
         LocalDate today = LocalDate.now();
 

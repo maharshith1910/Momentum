@@ -1,6 +1,8 @@
 package com.maharshith.backend.notification.service;
 
 import com.maharshith.backend.entity.User;
+import com.maharshith.backend.exception.ResourceNotFoundException;
+import com.maharshith.backend.exception.DuplicateResourceException;
 import com.maharshith.backend.habit.entity.Habit;
 import com.maharshith.backend.habit.repository.HabitRepository;
 import com.maharshith.backend.notification.dto.CreateReminderRequest;
@@ -36,10 +38,10 @@ public class ReminderServiceImpl implements ReminderService {
                 request.getHabitId(),
                 user
         ).orElseThrow(() ->
-                new RuntimeException("Habit not found"));
+                new ResourceNotFoundException("Habit not found"));
 
         if (reminderRepository.findByHabit(habit).isPresent()) {
-            throw new RuntimeException("Reminder already exists for this habit.");
+            throw new DuplicateResourceException("Reminder already exists for this habit.");
         }
 
         Reminder reminder = new Reminder(
@@ -72,7 +74,7 @@ public class ReminderServiceImpl implements ReminderService {
 
         Reminder reminder = reminderRepository.findByIdAndUser(id, user)
                 .orElseThrow(() ->
-                        new RuntimeException("Reminder not found"));
+                        new ResourceNotFoundException("Reminder not found"));
 
         reminder.setReminderTime(request.getReminderTime());
         reminder.setEnabled(request.isEnabled());
@@ -90,7 +92,7 @@ public class ReminderServiceImpl implements ReminderService {
 
         Reminder reminder = reminderRepository.findByIdAndUser(id, user)
                 .orElseThrow(() ->
-                        new RuntimeException("Reminder not found"));
+                        new ResourceNotFoundException("Reminder not found"));
 
         reminderRepository.delete(reminder);
     }
