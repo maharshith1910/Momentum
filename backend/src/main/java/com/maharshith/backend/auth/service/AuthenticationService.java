@@ -5,6 +5,9 @@ import com.maharshith.backend.auth.dto.LoginResponseDTO;
 
 public interface AuthenticationService {
 
-    LoginResponseDTO login(LoginRequestDTO request);
+    LoginResponseDTO login(LoginRequestDTO request, String clientIp);
 
+    default LoginResponseDTO login(LoginRequestDTO request) {
+        return login(request, "unknown");
+    }
 }
