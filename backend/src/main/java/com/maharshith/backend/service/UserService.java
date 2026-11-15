@@ -1,47 +1,101 @@
 package com.maharshith.backend.service;
 
-import com.maharshith.backend.repository.UserRepository;
+import com.maharshith.backend.dto.UserRequestDTO;
+import com.maharshith.backend.dto.UserResponseDTO;
+import com.maharshith.backend.dto.UserUpdateRequestDTO;
+import com.maharshith.backend.entity.Role;
 import com.maharshith.backend.entity.User;
-import org.springframework.stereotype.Service;
-import com.maharshith.backend.dto.*;
+import com.maharshith.backend.exception.DuplicateResourceException;
+import com.maharshith.backend.exception.ResourceNotFoundException;
+import com.maharshith.backend.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.util.*;
 
 @Service
 public class UserService {
+
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder){
+
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
     public UserResponseDTO createUser(UserRequestDTO userRequestDTO) {
+        String normalizedEmail = userRequestDTO.getEmail() != null
+                ? userRequestDTO.getEmail().trim().toLowerCase()
+                : "";
+        String username = userRequestDTO.getUsername() != null
+                ? userRequestDTO.getUsername().trim()
+                : "";
+
+        if (userRepository.existsByEmail(normalizedEmail)) {
+            throw new DuplicateResourceException("Email already in use");
+        }
+
+        if (userRepository.existsByUsername(username)) {
+            throw new DuplicateResourceException("Username already in use");
+        }
 
         User user = new User();
-
-        user.setUsername(userRequestDTO.getUsername());
-        user.setEmail(userRequestDTO.getEmail());
+        user.setUsername(username);
+        user.setEmail(normalizedEmail);
         user.setPassword(passwordEncoder.encode(userRequestDTO.getPassword()));
         user.setCreatedAt(LocalDateTime.now());
+        user.setRole(Role.USER);
 
         User savedUser = userRepository.save(user);
-
         return mapToDTO(savedUser);
     }
-    public List<UserResponseDTO> getAllUsers() {
-        return userRepository.findAll()
-                .stream()
-                .map(this::mapToDTO)
-                .toList();    }
-    public Optional<UserResponseDTO> getUserById(Long id){
-        return userRepository.findById(id).map(this::mapToDTO);
+
+    public UserResponseDTO getCurrentUser(User currentUser) {
+        User user = userRepository.findById(currentUser.getId())
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+        return mapToDTO(user);
     }
-    public void deleteUser(Long id) {
-        userRepository.deleteById(id);
+
+    public UserResponseDTO updateCurrentUser(User currentUser, UserUpdateRequestDTO dto) {
+        User user = userRepository.findById(currentUser.getId())
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+
+        if (dto.getUsername() != null && !dto.getUsername().isBlank()) {
+            String newUsername = dto.getUsername().trim();
+            if (!newUsername.equalsIgnoreCase(user.getUsername()) && userRepository.existsByUsername(newUsername)) {
+                throw new DuplicateResourceException("Username already in use");
+            }
+            user.setUsername(newUsername);
+        }
+
+        if (dto.getEmail() != null && !dto.getEmail().isBlank()) {
+            String normalizedEmail = dto.getEmail().trim().toLowerCase();
+            if (!normalizedEmail.equalsIgnoreCase(user.getEmail()) && userRepository.existsByEmail(normalizedEmail)) {
+                throw new DuplicateResourceException("Email already in use");
+            }
+            user.setEmail(normalizedEmail);
+        }
+
+        String newPassword = dto.resolveNewPassword();
+        if (newPassword != null && !newPassword.isBlank()) {
+            if (dto.getCurrentPassword() == null || dto.getCurrentPassword().isBlank()) {
+                throw new IllegalArgumentException("Current password is required to change password");
+            }
+            if (!passwordEncoder.matches(dto.getCurrentPassword(), user.getPassword())) {
+                throw new IllegalArgumentException("Current password does not match");
+            }
+            user.setPassword(passwordEncoder.encode(newPassword));
+        }
+
+        User updatedUser = userRepository.save(user);
+        return mapToDTO(updatedUser);
     }
+
+    public void deleteCurrentUser(User currentUser) {
+        userRepository.deleteById(currentUser.getId());
+    }
+
     private UserResponseDTO mapToDTO(User user) {
         return new UserResponseDTO(
                 user.getId(),
@@ -50,18 +104,4 @@ public class UserService {
                 user.getCreatedAt()
         );
     }
-        public UserResponseDTO updateUser(Long id, UserRequestDTO dto) {
-
-            User user = userRepository.findById(id)
-                    .orElseThrow(() -> new RuntimeException("User not found"));
-
-            user.setUsername(dto.getUsername());
-            user.setEmail(dto.getEmail());
-            user.setPassword(dto.getPassword());
-
-            User updatedUser = userRepository.save(user);
-
-            return mapToDTO(updatedUser);
-    }
-
 }
