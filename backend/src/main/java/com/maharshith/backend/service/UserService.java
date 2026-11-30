@@ -12,6 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 @Service
 public class UserService {
@@ -46,6 +47,7 @@ public class UserService {
         user.setPassword(passwordEncoder.encode(userRequestDTO.getPassword()));
         user.setCreatedAt(LocalDateTime.now());
         user.setRole(Role.USER);
+        user.setTimezone("UTC");
 
         User savedUser = userRepository.save(user);
         return mapToDTO(savedUser);
@@ -53,6 +55,12 @@ public class UserService {
 
     public UserResponseDTO getCurrentUser(User currentUser) {
         User user = userRepository.findById(currentUser.getId())
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+        return mapToDTO(user);
+    }
+
+    public UserResponseDTO getUserById(Long id) {
+        User user = userRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
         return mapToDTO(user);
     }
@@ -75,6 +83,16 @@ public class UserService {
                 throw new DuplicateResourceException("Email already in use");
             }
             user.setEmail(normalizedEmail);
+        }
+
+        if (dto.getTimezone() != null && !dto.getTimezone().isBlank()) {
+            String rawTz = dto.getTimezone().trim();
+            try {
+                ZoneId zoneId = ZoneId.of(rawTz);
+                user.setTimezone(zoneId.getId());
+            } catch (Exception e) {
+                throw new IllegalArgumentException("Invalid timezone: " + rawTz);
+            }
         }
 
         String newPassword = dto.resolveNewPassword();
@@ -101,6 +119,7 @@ public class UserService {
                 user.getId(),
                 user.getUsername(),
                 user.getEmail(),
+                user.getTimezone(),
                 user.getCreatedAt()
         );
     }

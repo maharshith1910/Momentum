@@ -10,6 +10,8 @@ public class UserUpdateRequestDTO {
     @Email(message = "Please enter valid email")
     private String email;
 
+    private String timezone;
+
     private String currentPassword;
 
     @Size(min = 8, message = "Password must be at least 8 characters")
@@ -35,6 +37,14 @@ public class UserUpdateRequestDTO {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getTimezone() {
+        return timezone;
+    }
+
+    public void setTimezone(String timezone) {
+        this.timezone = timezone;
     }
 
     public String getCurrentPassword() {

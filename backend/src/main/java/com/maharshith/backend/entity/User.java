@@ -31,6 +31,9 @@ public class User {
     @Column(nullable = false)
     private Role role = Role.USER;
 
+    @Column(nullable = false)
+    private String timezone = "UTC";
+
     public User() {
     }
 
@@ -96,5 +99,13 @@ public class User {
 
     public void setRole(Role role) {
         this.role = role;
+    }
+
+    public String getTimezone() {
+        return timezone != null ? timezone : "UTC";
+    }
+
+    public void setTimezone(String timezone) {
+        this.timezone = timezone;
     }
 }

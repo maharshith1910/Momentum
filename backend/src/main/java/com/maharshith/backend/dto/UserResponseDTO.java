@@ -7,45 +7,61 @@ public class UserResponseDTO {
     private Long id;
     private String username;
     private String email;
+    private String timezone;
     private LocalDateTime createdAt;
 
-    public UserResponseDTO(){
-
+    public UserResponseDTO() {
     }
-    public UserResponseDTO(Long id, String username, String email, LocalDateTime createdAt){
+
+    public UserResponseDTO(Long id, String username, String email, String timezone, LocalDateTime createdAt) {
         this.id = id;
         this.username = username;
         this.email = email;
+        this.timezone = timezone;
         this.createdAt = createdAt;
     }
 
-    public Long getId(){
+    public UserResponseDTO(Long id, String username, String email, LocalDateTime createdAt) {
+        this(id, username, email, "UTC", createdAt);
+    }
+
+    public Long getId() {
         return id;
     }
-    public void setId(Long id){
+
+    public void setId(Long id) {
         this.id = id;
     }
-    public String getUsername(){
+
+    public String getUsername() {
         return username;
     }
-    public void setUsername(String username){
+
+    public void setUsername(String username) {
         this.username = username;
     }
 
-    public String getEmail(){
+    public String getEmail() {
         return email;
     }
-    public void setEmail(String email){
-        this.email=email;
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 
-    public LocalDateTime getCreatedAt(){
+    public String getTimezone() {
+        return timezone;
+    }
+
+    public void setTimezone(String timezone) {
+        this.timezone = timezone;
+    }
+
+    public LocalDateTime getCreatedAt() {
         return createdAt;
     }
-    public void setCreatedAt(){
+
+    public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
     }
-
-
 }
-
