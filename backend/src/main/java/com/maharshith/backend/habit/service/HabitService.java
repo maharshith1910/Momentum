@@ -15,4 +15,5 @@ public interface HabitService{
     List<HabitCompletionResponse> getCompletionHistory(User user);
     void deleteHabit(Long id, User user);
     CompleteHabitResponse completeHabit(Long id, User user);
+    CompleteHabitResponse undoCompleteHabit(Long id, User user);
 }

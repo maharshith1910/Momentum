@@ -12,7 +12,12 @@ public class UpdateHabitRequest {
     @Size(max = 500, message = "Description cannot exceed 500 characters")
     private String description;
 
+    @Size(max = 100, message = "Category cannot exceed 100 characters")
+    private String category;
+
     private boolean completed;
+
+    private boolean archived;
 
     public UpdateHabitRequest() {
     }
@@ -33,11 +38,27 @@ public class UpdateHabitRequest {
         this.description = description;
     }
 
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
     public boolean isCompleted() {
         return completed;
     }
 
     public void setCompleted(boolean completed) {
         this.completed = completed;
+    }
+
+    public boolean isArchived() {
+        return archived;
+    }
+
+    public void setArchived(boolean archived) {
+        this.archived = archived;
     }
 }

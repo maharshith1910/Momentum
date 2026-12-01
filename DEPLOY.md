@@ -130,7 +130,6 @@ Render automatically redeploys on every push to `main`.
 | `JWT_SECRET` | ✅ | Secret for signing JWTs (min 64 chars) |
 | `JWT_EXPIRATION` | ✅ | JWT expiry in ms (default: 86400000 = 24h) |
 | `SPRING_PROFILE` | ✅ | Spring active profile (`prod`) |
-| `DDL_AUTO` | ✅ | Hibernate DDL mode (`create` first run, then `update`) |
 | `CORS_ALLOWED_ORIGINS` | ✅ | Your frontend URL for CORS |
 | `VITE_API_BASE_URL` | ✅ | Backend API URL for frontend |
 
@@ -155,7 +154,7 @@ To enable:
 - [ ] `DB_PASSWORD` is strong and not committed to git
 - [ ] `.env` is in `.gitignore`
 - [ ] `CORS_ALLOWED_ORIGINS` is set to your exact frontend domain (not `*`)
-- [ ] `DDL_AUTO` is changed from `create` to `update` after first deploy
+- [ ] Database schema migrations run automatically via Flyway
 - [ ] HTTPS is enforced on both frontend and backend domains
 
 ---

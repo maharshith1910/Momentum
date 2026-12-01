@@ -12,6 +12,9 @@ public class CreateHabitRequest {
     @Size(max = 500, message = "Description cannot exceed 500 characters")
     private String description;
 
+    @Size(max = 100, message = "Category cannot exceed 100 characters")
+    private String category = "General";
+
     public CreateHabitRequest() {
     }
 
@@ -29,5 +32,13 @@ public class CreateHabitRequest {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public String getCategory() {
+        return category != null && !category.isBlank() ? category : "General";
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
     }
 }

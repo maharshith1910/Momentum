@@ -4,9 +4,13 @@ import com.maharshith.backend.entity.User;
 import jakarta.persistence.*;
 import java.time.LocalDate;
 
-
 @Entity
-@Table(name = "habits")
+@Table(
+        name = "habits",
+        indexes = {
+                @Index(name = "idx_habits_user_id", columnList = "user_id")
+        }
+)
 public class Habit {
 
     @Id
@@ -18,6 +22,12 @@ public class Habit {
 
     @Column(length = 500)
     private String description;
+
+    @Column(nullable = false)
+    private String category = "General";
+
+    @Column(nullable = false)
+    private boolean archived = false;
 
     @Column(nullable = false)
     private boolean completed = false;
@@ -37,22 +47,24 @@ public class Habit {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-
-    // ===== Constructors =====
-
     public Habit() {
     }
 
     public Habit(String name, String description, User user) {
+        this(name, description, "General", user);
+    }
+
+    public Habit(String name, String description, String category, User user) {
         this.name = name;
         this.description = description;
+        this.category = (category != null && !category.isBlank()) ? category.trim() : "General";
+        this.archived = false;
         this.user = user;
         this.completed = false;
         this.createdAt = LocalDate.now();
-        this.streak  = 0;
+        this.streak = 0;
         this.longestStreak = 0;
         this.lastCompletedDate = null;
-
     }
 
     @PrePersist
@@ -60,31 +72,9 @@ public class Habit {
         if (createdAt == null) {
             createdAt = LocalDate.now();
         }
-    }
-
-    // ===== Getters & Setters =====
-    public void setStreak(Integer streak) {
-        this.streak = streak;
-    }
-
-    public void setLongestStreak(Integer longestStreak) {
-        this.longestStreak = longestStreak;
-    }
-
-    public void setLastCompletedDate(LocalDate lastCompletedDate) {
-        this.lastCompletedDate = lastCompletedDate;
-    }
-
-    public Integer getLongestStreak() {
-        return longestStreak;
-    }
-
-    public Integer getStreak() {
-        return streak;
-    }
-
-    public LocalDate getLastCompletedDate() {
-        return lastCompletedDate;
+        if (category == null || category.isBlank()) {
+            category = "General";
+        }
     }
 
     public Long getId() {
@@ -111,12 +101,52 @@ public class Habit {
         this.description = description;
     }
 
+    public String getCategory() {
+        return category != null ? category : "General";
+    }
+
+    public void setCategory(String category) {
+        this.category = (category != null && !category.isBlank()) ? category.trim() : "General";
+    }
+
+    public boolean isArchived() {
+        return archived;
+    }
+
+    public void setArchived(boolean archived) {
+        this.archived = archived;
+    }
+
     public boolean isCompleted() {
         return completed;
     }
 
     public void setCompleted(boolean completed) {
         this.completed = completed;
+    }
+
+    public Integer getStreak() {
+        return streak != null ? streak : 0;
+    }
+
+    public void setStreak(Integer streak) {
+        this.streak = streak;
+    }
+
+    public Integer getLongestStreak() {
+        return longestStreak != null ? longestStreak : 0;
+    }
+
+    public void setLongestStreak(Integer longestStreak) {
+        this.longestStreak = longestStreak;
+    }
+
+    public LocalDate getLastCompletedDate() {
+        return lastCompletedDate;
+    }
+
+    public void setLastCompletedDate(LocalDate lastCompletedDate) {
+        this.lastCompletedDate = lastCompletedDate;
     }
 
     public LocalDate getCreatedAt() {
