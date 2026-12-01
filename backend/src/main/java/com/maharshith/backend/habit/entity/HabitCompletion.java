@@ -6,15 +6,11 @@ import jakarta.persistence.*;
 import java.time.LocalDate;
 
 @Entity
-@Table(
-        name = "habit_completions",
-        uniqueConstraints = {
-                @UniqueConstraint(name = "uk_habit_completion_habit_date", columnNames = {"habit_id", "completed_date"})
-        },
-        indexes = {
-                @Index(name = "idx_habit_completions_user_date", columnList = "user_id, completed_date")
-        }
-)
+@Table(name = "habit_completions", uniqueConstraints = {
+        @UniqueConstraint(name = "uk_habit_completion_habit_date", columnNames = { "habit_id", "completed_date" })
+}, indexes = {
+        @Index(name = "idx_habit_completions_user_date", columnList = "user_id, completed_date")
+})
 public class HabitCompletion {
 
     @Id

@@ -66,6 +66,7 @@ public class ReminderServiceImpl implements ReminderService {
     }
 
     @Override
+    @SuppressWarnings("null")
     public ReminderResponse updateReminder(
             Long id,
             UpdateReminderRequest request,
@@ -85,6 +86,7 @@ public class ReminderServiceImpl implements ReminderService {
     }
 
     @Override
+    @SuppressWarnings("null")
     public void deleteReminder(
             Long id,
             User user
